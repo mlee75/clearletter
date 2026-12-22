@@ -9,7 +9,7 @@ clearletter turns a medical letter into a plain-language explanation in English,
 
 - No real patient data, ever: only the MTSamples and synthetic letters.
 - The emergency text, disclaimer and fallback in `clearletter/fixed_text.py` are fixed. The model must never write them.
-- Don't edit `gold/facts/`, `evals/runs/` or saved results to make a number look better. Facts marked `claude-draft` are waiting for my review, so don't mark them as reviewed.
+- Don't edit `gold/facts/`, `evals/runs/` or saved results to make a number look better. If a result is bad, fix the pipeline and re-run the evaluation. Facts marked `claude-draft` are waiting for my review, so don't mark them as reviewed.
 - Keep `--setting-sources ""` and the other isolation flags in `clearletter/backends.py`. They stop this file from reaching the pipeline and changing the evaluation.
 - After a change to a prompt, check or model, say that the published results no longer describe the current code until the evaluation is re-run.
 
@@ -19,6 +19,7 @@ clearletter turns a medical letter into a plain-language explanation in English,
 - If I only ask a question, answer it without changing anything.
 - Finish the whole task before you reply. If a detail is unclear and would change the result, ask me. Otherwise choose the most sensible option, and say what you chose.
 - Stop and ask before a step that is risky or hard to undo and that I haven't approved.
+- When I correct you, or the same thing fails twice, suggest one line for this file that says what to do instead. Add it once I agree.
 
 ## Tests
 
